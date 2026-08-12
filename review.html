@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Boarding Pass to Break ✈️ — English Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal-900:#0B3D3A;
+  --teal-700:#0E5C57;
+  --teal-500:#178A82;
+  --coral:#FF6B4A;
+  --coral-dark:#E5502F;
+  --sun:#FFC857;
+  --cream:#FFF8EC;
+  --paper:#FFFDF8;
+  --navy:#12253B;
+  --ink:#1C2B2A;
+  --muted:#5B6B69;
+  --good:#1E8F5F;
+  --bad:#D64545;
+  --radius:20px;
+  --shadow: 0 10px 30px rgba(11,61,58,.12);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Inter',sans-serif;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(255,200,87,.25), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(255,107,74,.18), transparent 45%),
+    linear-gradient(180deg, var(--cream), #FCEFDA 60%, var(--cream));
+  color:var(--ink);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{font-family:'Baloo 2',sans-serif;}
+.script{font-family:'Caveat',cursive;}
+button{font-family:inherit;cursor:pointer;}
+::selection{background:var(--sun);}
+
+/* ---------- Layout shell ---------- */
+#app{max-width:760px;margin:0 auto;padding:18px 16px 60px;min-height:100vh;display:flex;flex-direction:column;}
+
+/* ---------- Boarding pass progress bar ---------- */
+.boarding-pass{
+  background:var(--navy);
+  color:#fff;
+  border-radius:16px;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-shadow:var(--shadow);
+  position:sticky;
+  top:10px;
+  z-index:50;
+}
+.bp-plane{font-size:22px;flex-shrink:0;transition:transform .5s ease;}
+.bp-track{flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.15);position:relative;overflow:hidden;}
+.bp-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sun),var(--coral));transition:width .6s cubic-bezier(.4,0,.2,1);}
+.bp-pct{font-weight:700;font-size:13px;min-width:34px;text-align:right;font-variant-numeric:tabular-nums;}
+.bp-section{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.75;font-weight:600;}
+
+/* ---------- Cards ---------- */
+.stage{margin-top:22px;flex:1;display:flex;flex-direction:column;}
+.card{
+  background:var(--paper);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:28px 26px;
+  animation:cardIn .45s cubic-bezier(.2,.8,.2,1);
+  border:1px solid rgba(11,61,58,.06);
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98);}to{opacity:1;transform:none;}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(23,138,130,.12);color:var(--teal-700);
+  font-weight:700;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;
+  padding:6px 12px;border-radius:999px;margin-bottom:14px;
+}
+.card h2{font-size:1.5rem;margin:0 0 6px;color:var(--teal-900);}
+.card .sub{color:var(--muted);margin:0 0 18px;line-height:1.5;font-size:15px;}
+.scenario{
+  background:linear-gradient(135deg,#FFF3DC,#FFEFEA);
+  border-left:4px solid var(--coral);
+  border-radius:12px;
+  padding:14px 16px;
+  margin:0 0 18px;
+  font-size:15.5px;
+  line-height:1.55;
+}
+.prompt{font-size:17px;font-weight:600;margin:0 0 16px;line-height:1.5;color:var(--ink);}
+.prompt em{color:var(--coral-dark);font-style:normal;font-weight:700;}
+
+/* ---------- Choice buttons ---------- */
+.options{display:flex;flex-direction:column;gap:10px;}
+.opt{
+  text-align:left;
+  background:#fff;
+  border:2px solid #E7E2D5;
+  border-radius:14px;
+  padding:13px 16px;
+  font-size:15.5px;
+  font-weight:500;
+  color:var(--ink);
+  transition:.15s ease;
+  display:flex;align-items:center;gap:10px;
+}
+.opt:hover:not(.locked){border-color:var(--teal-500);background:#F3FBF9;transform:translateY(-1px);}
+.opt.correct{border-color:var(--good);background:#EAF8F0;color:#146B44;font-weight:700;}
+.opt.wrong{border-color:var(--bad);background:#FCEDED;color:#B33333;}
+.opt.dim{opacity:.5;}
+.opt .tag{font-weight:800;font-size:12px;background:var(--teal-700);color:#fff;border-radius:6px;padding:2px 7px;}
+
+/* ---------- Fill in blanks ---------- */
+.blank-input{
+  border:none;border-bottom:2.5px solid var(--teal-500);
+  background:#F3FBF9;border-radius:6px 6px 0 0;
+  font-size:16px;font-family:inherit;font-weight:700;color:var(--teal-900);
+  padding:5px 8px;width:120px;text-align:center;margin:0 3px;
+}
+.blank-input:focus{outline:none;border-color:var(--coral);background:#FFF3EF;}
+.blank-input.correct{border-color:var(--good);background:#EAF8F0;color:var(--good);}
+.blank-input.wrong{border-color:var(--bad);background:#FCEDED;color:var(--bad);}
+.fill-row{margin-bottom:14px;line-height:2.4;font-size:16px;}
+
+/* ---------- Match ---------- */
+.match-wrap{display:flex;gap:22px;}
+.match-col{flex:1;display:flex;flex-direction:column;gap:10px;}
+.match-item{
+  background:#fff;border:2px solid #E7E2D5;border-radius:12px;padding:11px 14px;
+  font-weight:600;font-size:15px;text-align:center;transition:.15s;
+}
+.match-item:hover:not(.locked){border-color:var(--teal-500);}
+.match-item.selected{border-color:var(--coral);background:#FFF3EF;}
+.match-item.locked{border-color:var(--good);background:#EAF8F0;color:var(--good);cursor:default;}
+.match-item.shake{animation:shake .35s;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+
+/* ---------- Order (sentence building) ---------- */
+.order-answer{
+  min-height:52px;border:2px dashed #D9CDB8;border-radius:12px;padding:10px;
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;background:#FFFDF6;
+}
+.order-bank{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{
+  background:var(--teal-700);color:#fff;border:none;border-radius:999px;
+  padding:8px 14px;font-size:14.5px;font-weight:600;
+}
+.chip.bank-chip{background:#fff;color:var(--teal-900);border:2px solid #E7E2D5;}
+.chip.bank-chip:hover{border-color:var(--teal-500);}
+
+/* ---------- Checklist ---------- */
+.check-grid{display:flex;flex-direction:column;gap:10px;}
+.check-item{
+  display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #E7E2D5;
+  border-radius:12px;padding:12px 14px;font-size:15.5px;font-weight:500;transition:.15s;
+}
+.check-item:hover{border-color:var(--teal-500);}
+.check-item.on{border-color:var(--coral);background:#FFF3EF;}
+.check-box{width:20px;height:20px;border-radius:6px;border:2px solid #C9BDA3;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;}
+.check-item.on .check-box{background:var(--coral);border-color:var(--coral);}
+
+/* ---------- Writing ---------- */
+textarea.write-box{
+  width:100%;min-height:160px;border:2px solid #E7E2D5;border-radius:14px;
+  padding:14px;font-family:inherit;font-size:15.5px;line-height:1.6;resize:vertical;background:#fff;
+}
+textarea.write-box:focus{outline:none;border-color:var(--teal-500);}
+.word-count{font-size:12.5px;color:var(--muted);margin-top:6px;text-align:right;}
+
+/* ---------- Media (listening) ---------- */
+.player{
+  display:flex;align-items:center;gap:14px;background:var(--teal-900);color:#fff;
+  border-radius:16px;padding:16px 18px;margin-bottom:16px;
+}
+.play-btn{
+  width:46px;height:46px;border-radius:50%;background:var(--coral);color:#fff;border:none;
+  font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:.15s;
+}
+.play-btn:hover{background:var(--coral-dark);transform:scale(1.05);}
+.player .meta{flex:1;}
+.player .meta b{display:block;font-size:14.5px;}
+.player .meta span{font-size:12.5px;opacity:.7;}
+.replay-btn{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;}
+.fallback-note{
+  background:#FFF3DC;border:1px dashed #E5B95C;border-radius:12px;padding:12px 14px;
+  font-size:14px;color:#7A5A12;margin-bottom:16px;display:none;
+}
+.transcript{background:#F3FBF9;border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.6;color:var(--teal-900);display:none;margin-bottom:16px;}
+.reading-passage{
+  background:#F3FBF9;border-radius:14px;padding:18px 20px;font-size:15.5px;line-height:1.75;
+  margin-bottom:18px;color:var(--ink);
+}
+.reading-passage h3{margin:0 0 8px;color:var(--teal-900);font-size:1.05rem;}
+
+/* ---------- Feedback ---------- */
+.feedback{
+  margin-top:16px;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.55;
+  display:none;animation:pop .35s ease;
+}
+@keyframes pop{from{opacity:0;transform:scale(.95);}to{opacity:1;transform:none;}}
+.feedback.good{background:#EAF8F0;color:#146B44;border:1.5px solid #B7E5CB;}
+.feedback.bad{background:#FFF3EF;color:#9A3E22;border:1.5px solid #F6CBBB;}
+.feedback b{display:block;margin-bottom:3px;font-size:15.5px;}
+
+/* ---------- Buttons ---------- */
+.btn-row{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px;}
+.btn{
+  border:none;border-radius:999px;padding:13px 24px;font-weight:700;font-size:15px;
+  transition:.15s ease;
+}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 6px 16px rgba(255,107,74,.35);}
+.btn-primary:hover{background:var(--coral-dark);transform:translateY(-1px);}
+.btn-primary:disabled{background:#E7DFCB;color:#A79F8A;box-shadow:none;cursor:not-allowed;transform:none;}
+.btn-ghost{background:transparent;color:var(--teal-700);border:2px solid #DDEAE6;}
+.btn-ghost:hover{border-color:var(--teal-500);}
+.skip{background:none;border:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:6px;}
+
+/* ---------- Section intro / final screens ---------- */
+.intro-card{text-align:center;padding:40px 26px;}
+.intro-icon{font-size:56px;margin-bottom:10px;display:block;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.intro-card h2{font-size:1.9rem;margin-bottom:8px;}
+.intro-card p{color:var(--muted);font-size:15.5px;line-height:1.6;max-width:440px;margin:0 auto 24px;}
+
+.welcome{text-align:center;padding:52px 24px;}
+.welcome .stamp{
+  display:inline-block;border:3px solid var(--coral);color:var(--coral-dark);
+  border-radius:12px;padding:8px 16px;transform:rotate(-4deg);font-family:'Baloo 2';
+  font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:18px;
+}
+.welcome h1{font-size:2.3rem;color:var(--teal-900);margin:0 0 10px;line-height:1.15;}
+.welcome .script{font-size:1.5rem;color:var(--coral-dark);}
+.welcome p.lead{color:var(--muted);font-size:16px;max-width:460px;margin:14px auto 30px;line-height:1.6;}
+.chips-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:30px;}
+.pill{background:#fff;border:1.5px solid #E7E2D5;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--teal-700);}
+
+.final{text-align:center;padding:44px 24px;position:relative;overflow:hidden;}
+.final .big-icon{font-size:64px;margin-bottom:6px;}
+.final h1{font-size:2.1rem;color:var(--teal-900);margin:6px 0;}
+.final p{color:var(--muted);font-size:16px;line-height:1.6;max-width:440px;margin:10px auto;}
+.score-badge{
+  display:inline-flex;flex-direction:column;align-items:center;gap:2px;
+  background:linear-gradient(135deg,var(--sun),var(--coral));color:#fff;
+  border-radius:20px;padding:18px 34px;margin:20px 0;box-shadow:0 10px 24px rgba(255,107,74,.3);
+}
+.score-badge .n{font-size:2.4rem;font-weight:800;font-family:'Baloo 2';}
+.score-badge .l{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;}
+.confetti{position:absolute;top:-10px;font-size:20px;animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(620px) rotate(360deg);opacity:0;}}
+
+@media(max-width:520px){
+  .match-wrap{gap:10px;}
+  .card{padding:22px 18px;}
+  .welcome h1{font-size:1.8rem;}
+  .btn{padding:12px 18px;font-size:14px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important;}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="boarding-pass" id="boardingPass" style="display:none;">
+    <div class="bp-plane" id="bpPlane">✈️</div>
+    <div style="flex:1;">
+      <div class="bp-section" id="bpSection">Warm-Up</div>
+      <div class="bp-track"><div class="bp-fill" id="bpFill" style="width:0%;"></div></div>
+    </div>
+    <div class="bp-pct" id="bpPct">0%</div>
+  </div>
+  <div class="stage" id="stage"></div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+
+const SECTIONS = [
+  {id:'warm', name:'Warm-Up', icon:'🌟'},
+  {id:'grammar', name:'Grammar Challenge', icon:'🧠'},
+  {id:'real', name:'Real-Life English', icon:'🌎'},
+  {id:'listen', name:'Listen Up!', icon:'🎧'},
+  {id:'read', name:'Reading Time', icon:'📖'},
+  {id:'imagine', name:'Imagine This…', icon:'💭'},
+  {id:'write', name:'Your Turn', icon:'✍️'},
+  {id:'final', name:'Final Challenge', icon:'🎉'},
+];
+
+function norm(s){return s.trim().toLowerCase().replace(/[.!?]$/,'');}
+function checkAny(val, accepted){
+  const v = norm(val);
+  return accepted.some(a => norm(a) === v);
+}
+
+const deck = [];
+
+// ---- WELCOME ----
+deck.push({kind:'welcome'});
+
+// ---- SECTION: WARM-UP ----
+deck.push({kind:'sectionIntro', section:'warm', title:'Warm-Up', text:"Nice and easy — let's stretch those English muscles before takeoff. No pressure, just a fun start."});
+
+deck.push({
+  kind:'fill', section:'warm',
+  eyebrow:'A / An · Grammar Detective',
+  scenario:"You're telling a friend about the airport.",
+  prompt:"On the plane, I sat next to __b0__ old man and __b1__ university professor. It was __b2__ interesting flight!",
+  blanks:[{accepted:['an']},{accepted:['a']},{accepted:['an']}],
+  explain:"We use <b>a</b> before a consonant <em>sound</em> and <b>an</b> before a vowel <em>sound</em> — that's why it's <b>a university</b> (sounds like 'yoo') but <b>an old man</b> and <b>an interesting flight</b>."
+});
+
+deck.push({
+  kind:'match', section:'warm',
+  eyebrow:'Plural Nouns · Matching',
+  scenario:"Not all plurals follow the same rule! Match each word to its correct plural form.",
+  pairs:[
+    {left:'child', right:'children'},
+    {left:'foot', right:'feet'},
+    {left:'mouse', right:'mice'},
+    {left:'person', right:'people'},
+  ]
+});
+
+deck.push({
+  kind:'fill', section:'warm',
+  eyebrow:'There is / There are',
+  scenario:"You're describing your hotel room to a friend on the phone.",
+  prompt:"__b0__ a lovely little balcony, and __b1__ two big towels on the bed. Sadly, __b2__ no hairdryer!",
+  blanks:[{accepted:['there is',"there's"]},{accepted:['there are']},{accepted:['there is',"there's"]}],
+  explain:"Use <b>there is</b> with singular/uncountable nouns (a balcony, no hairdryer) and <b>there are</b> with plural nouns (two towels)."
+});
+
+// ---- SECTION: GRAMMAR CHALLENGE ----
+deck.push({kind:'sectionIntro', section:'grammar', title:'Grammar Challenge', text:"Time to put the main grammar points to work — Present Perfect, Past Perfect, and Since/For."});
+
+deck.push({
+  kind:'checklist', section:'grammar',
+  eyebrow:'Present Perfect · About You',
+  scenario:"Have you ever...? Tap everything that's true for you. There's no wrong answer here — it's about YOU.",
+  prompt:"Which of these have you already done?",
+  options:[
+    "I have traveled to another country.",
+    "I have tried sushi.",
+    "I have watched a movie in English without subtitles.",
+    "I have never ridden a horse.",
+    "I have lost my luggage at an airport.",
+  ],
+  reflect:(n)=> n===0 ? "That's okay — there's still a whole world of firsts waiting for you! 🌱" : `Look at that — you've done ${n} of those! Present Perfect is basically the story of your life so far. ✈️`
+});
+
+deck.push({
+  kind:'fill', section:'grammar',
+  eyebrow:'Since / For',
+  scenario:"A new friend is asking about your life.",
+  prompt:"I've lived in this city __b0__ 2019, and I've known my best friend __b1__ almost ten years.",
+  blanks:[{accepted:['since']},{accepted:['for']}],
+  explain:"We use <b>since</b> with a starting point in time (2019, Monday, 8am) and <b>for</b> with a duration (ten years, two days, a while)."
+});
+
+deck.push({
+  kind:'mc', section:'grammar',
+  eyebrow:'Past Perfect · Fix the Sentence',
+  scenario:"This traveler's story has a small grammar mistake. Which correction is right?",
+  prompt:"\"By the time we <em>got</em> to the gate, the plane <em>already left</em> without us!\"",
+  options:[
+    "…the plane had already left without us.",
+    "…the plane has already left without us.",
+    "…the plane already leaves without us.",
+    "The sentence is already correct.",
+  ],
+  correct:0,
+  goodMsg:"Exactly! Two past actions, one before the other — that's a job for Past Perfect. 🕰️",
+  badMsg:"Almost! When one past action happens before another past action, we use <b>had + past participle</b>: <i>the plane had already left</i>."
+});
+
+deck.push({
+  kind:'fill', section:'grammar',
+  eyebrow:'Present Perfect + Past Perfect · Mini Story',
+  scenario:"Complete this short travel story.",
+  prompt:"I __b0__ (just / arrive) at the hotel, and I was so relieved — I __b1__ (never / stay) in a place that nice before!",
+  blanks:[{accepted:['have just arrived','just arrived','have arrived','just have arrived']},{accepted:["had never stayed",'never had stayed']}],
+  explain:"'I have just arrived' talks about something that happened very recently (Present Perfect). 'I had never stayed...' looks back at her whole life up to that past moment (Past Perfect)."
+});
+
+deck.push({
+  kind:'fill', section:'grammar',
+  eyebrow:'Some / Any · At the Restaurant',
+  scenario:"You're ordering dinner on your last night before the break.",
+  prompt:"Waiter: \"Would you like __b0__ dessert?\" You: \"Yes please! But is there __b1__ ice cream that isn't chocolate? I don't have __b2__ allergies, I just don't like chocolate much.\"",
+  blanks:[{accepted:['some']},{accepted:['any']},{accepted:['any']}],
+  explain:"We often use <b>some</b> in offers and requests (Would you like <b>some</b> dessert?), and <b>any</b> in questions and negatives (is there <b>any</b>… / I don't have <b>any</b>…)."
+});
+
+// ---- SECTION: REAL-LIFE ENGLISH ----
+deck.push({kind:'sectionIntro', section:'real', title:'Real-Life English', text:"Everyday situations — hotels, packing, and travel stories — all mixed together, just like real English."});
+
+deck.push({
+  kind:'fill', section:'real',
+  eyebrow:'There was / There were',
+  scenario:"Tell us about your last vacation.",
+  prompt:"__b0__ a huge pool at the resort, and __b1__ so many fun activities every day. Honestly, __b2__ not a single boring moment!",
+  blanks:[{accepted:['there was']},{accepted:['there were']},{accepted:['there was']}],
+  explain:"Use <b>there was</b> for singular things in the past (a huge pool) and <b>there were</b> for plurals (activities)."
+});
+
+deck.push({
+  kind:'mc', section:'real',
+  eyebrow:'Plural Nouns · Packing List',
+  scenario:"You're packing for the break. Which packing list is grammatically correct?",
+  prompt:"Choose the correctly-formed list:",
+  options:[
+    "2 pairs of shoes, some childrens' toys, 3 photos, a few boxs",
+    "2 pairs of shoes, some children's toys, 3 photoes, a few box",
+    "2 pairs of shoes, some children's toys, 3 photos, a few boxes",
+    "2 pair of shoe, some child's toys, 3 photo, a few boxes",
+  ],
+  correct:2,
+  goodMsg:"Perfect packing AND perfect grammar! 🧳 'Children' is already plural (children's), and photo → photos, box → boxes.",
+  badMsg:"Close! Remember: <b>children</b> is already the plural of child (so it's <b>children's</b> toys), <b>photo → photos</b>, and <b>box → boxes</b> (add -es after -x)."
+});
+
+deck.push({
+  kind:'order', section:'real',
+  eyebrow:'Sentence Ordering',
+  scenario:"Put the words in the right order to make a natural sentence about travel experience.",
+  words:["I","have","already","been","to","three","different","countries","this","year"],
+  correct:"I have already been to three different countries this year",
+  explain:"'Already' usually goes between the auxiliary (have) and the main verb (been) in Present Perfect sentences."
+});
+
+deck.push({
+  kind:'mc', section:'real',
+  eyebrow:'Which One Sounds Natural?',
+  scenario:"Your friend is texting about the airport.",
+  prompt:"Which sentence sounds more natural?",
+  options:[
+    "There is many people at the check-in desk and some very long lines.",
+    "There are a lot of people at the check-in desk and some very long lines.",
+  ],
+  correct:1,
+  goodMsg:"Yes! 'People' and 'lines' are plural, so we need 'There are'. 🎉",
+  badMsg:"Not quite — 'people' is plural, so it needs <b>There are</b>, not 'There is'."
+});
+
+// ---- SECTION: LISTEN UP! ----
+deck.push({kind:'sectionIntro', section:'listen', title:'Listen Up!', text:"Put on your headphones (or just listen closely) — a friend left you a voice message about the break."});
+
+deck.push({
+  kind:'listening', section:'listen',
+  eyebrow:'Listening · Voicemail',
+  instructions:"Press play, listen carefully, and choose the best answer. You can replay it as many times as you like.",
+  audioText:"Hey! It's me. I just wanted to tell you my plans for the break. I've already booked my flight to Portugal — I've never been there before, so I'm really excited! I've been saving money for this trip since January, so I finally have enough. If the weather is nice, I'm going to spend most days at the beach. I wish you could come with me! Call me back when you get a chance, okay? Bye!",
+  audioLabel:"Voicemail from a friend",
+  audioMeta:"0:22 · English · Natural speed",
+  questions:[
+    {
+      prompt:"Has the speaker been to Portugal before?",
+      options:["Yes, many times.","No, this will be her first time.","She isn't sure yet.","She lives there now."],
+      correct:1,
+      goodMsg:"Right! She says 'I've never been there before' — Present Perfect for a life experience.",
+      badMsg:"Listen again for 'I've never been there before' — that tells us it will be her first time."
+    },
+    {
+      prompt:"Since when has she been saving money for the trip?",
+      options:["Since last week","Since she was a child","Since January","For ten years"],
+      correct:2,
+      goodMsg:"Exactly — 'since January' marks the starting point of her saving.",
+      badMsg:"She says she's been saving 'since January' — that's the starting point in time."
+    },
+  ]
+});
+
+// ---- SECTION: READING TIME ----
+deck.push({kind:'sectionIntro', section:'read', title:'Reading Time', text:"A short, fun story to read — and yes, there's some grammar hiding inside it! 🕵️"});
+
+deck.push({
+  kind:'reading', section:'read',
+  eyebrow:'Reading Comprehension',
+  passageTitle:"The Airport Surprise",
+  passage:"Maria has traveled a lot, but this trip was different. She had never flown alone before, so she was a little nervous at the airport. She has been studying English since she was twelve, and finally, she was going to use it in real life! There were long lines at check-in, and for a moment she thought she had lost her passport. Luckily, it was just under her book the whole time. Once she boarded the plane, a friendly passenger asked, \"Have you ever visited Lisbon?\" Maria smiled and said, \"No, never — but I've wished for this trip for years!\"",
+  questions:[
+    {
+      type:'mc',
+      prompt:"Why was Maria a little nervous?",
+      options:["She lost her ticket.","She had never flown alone before.","She doesn't like planes.","Her flight was delayed."],
+      correct:1,
+      goodMsg:"Correct! The text says she 'had never flown alone before' (Past Perfect).",
+      badMsg:"Look again at the second sentence — she 'had never flown alone before'."
+    },
+    {
+      type:'mc',
+      prompt:"How long has Maria been studying English?",
+      options:["Since last month","Since she was twelve","For two years","She just started"],
+      correct:1,
+      goodMsg:"Exactly — 'since she was twelve' is a starting point in time.",
+      badMsg:"The passage says 'since she was twelve' — that's when she started."
+    },
+    {
+      type:'fill',
+      prompt:"Grammar detective: find the verb form in the last sentence that uses <b>Present Perfect</b>. Type it below.",
+      blanks:[{accepted:["i've wished","i have wished","'ve wished"]}],
+      explain:"'I've wished for this trip for years' uses Present Perfect (have + past participle) to connect a past feeling to the present moment."
+    },
+  ]
+});
+
+// ---- SECTION: IMAGINE THIS ----
+deck.push({kind:'sectionIntro', section:'imagine', title:'Imagine This…', text:"Wishes, hopes, and 'what ifs' — the most fun part of English!"});
+
+deck.push({
+  kind:'fill', section:'imagine',
+  eyebrow:'Wish · Hotel Trouble',
+  scenario:"You're on vacation and your hotel room is much smaller than you expected — and there's a strange smell.",
+  prompt:"What do you say? I wish this room __b0__ (be) bigger, and I wish it __b1__ (not / smell) so strange!",
+  blanks:[{accepted:['were','was']},{accepted:["didn't smell",'did not smell']}],
+  explain:"After <b>wish</b>, we use a past form to talk about something we want to be different <i>now</i> — 'I wish it were bigger' / 'I wish it didn't smell strange'."
+});
+
+deck.push({
+  kind:'mc', section:'imagine',
+  eyebrow:'2nd Conditional · What Would You Do?',
+  scenario:"Imagine this: you just won a free, all-expenses-paid trip anywhere in the world.",
+  prompt:"Complete the sentence: \"If I ___ a free trip, I ___ to Japan.\"",
+  options:["win / will travel","won / would travel","would win / travel","win / travel"],
+  correct:1,
+  goodMsg:"Yes! 2nd Conditional: If + past simple, would + base verb — perfect for imaginary situations.",
+  badMsg:"For an imaginary, hypothetical situation we use: If + past simple (won), ... would + verb (would travel)."
+});
+
+deck.push({
+  kind:'fill', section:'imagine',
+  eyebrow:'Wish + Past Perfect · Regret',
+  scenario:"You arrive at the airport and realize you forgot your passport at home!",
+  prompt:"You say to yourself: \"I wish I __b0__ (not / forget) my passport!\"",
+  blanks:[{accepted:["hadn't forgotten","had not forgotten"]}],
+  explain:"To talk about a regret about the past, we use <b>wish + past perfect</b>: 'I wish I hadn't forgotten...' (= I'm sorry that I forgot)."
+});
+
+deck.push({
+  kind:'mc', section:'imagine',
+  eyebrow:'1st Conditional · Real Plans',
+  scenario:"You're planning tomorrow with a friend.",
+  prompt:"\"If the weather ___ nice tomorrow, we ___ to the beach.\"",
+  options:["is / will go","was / would go","is / would go","will be / go"],
+  correct:0,
+  goodMsg:"Exactly! 1st Conditional (a real, likely future possibility): If + present simple, will + base verb.",
+  badMsg:"For real, likely future plans we use: If + present simple (is), ... will + verb (will go)."
+});
+
+// ---- SECTION: YOUR TURN (WRITING) ----
+deck.push({kind:'sectionIntro', section:'write', title:'Your Turn', text:"Now it's your chance to write! There's no right or wrong answer — just use your English and have fun."});
+
+deck.push({
+  kind:'writing', section:'write',
+  eyebrow:'Writing · Your Perfect Break',
+  prompt:"Imagine you could design your perfect break. What would you do? What would you wish for? What have you already planned? Write a short paragraph (4–6 sentences).",
+  placeholder:"During my break, I would love to... I wish I could... I have already planned to..."
+});
+
+// ---- SECTION: FINAL CHALLENGE ----
+deck.push({kind:'sectionIntro', section:'final', title:'Final Challenge', text:"The last stretch! A short mixed review combining everything you've practiced today."});
+
+deck.push({
+  kind:'fill', section:'final',
+  eyebrow:'Mixed Review · Airport Story',
+  scenario:"Fill in the blanks to complete this final mini-story.",
+  prompt:"__b0__ (there / be) a long line at __b1__ (a/an) check-in desk. I __b2__ (already / check in) online, so I just dropped off my bags. I __b3__ (not / see) my friend __b4__ (since/for) two years, and I couldn't wait to see her again!",
+  blanks:[
+    {accepted:['there was']},
+    {accepted:['an']},
+    {accepted:['had already checked in','already had checked in']},
+    {accepted:["hadn't seen","had not seen"]},
+    {accepted:['for']},
+  ],
+  explain:"Great mixed review: there was (singular), an (vowel sound), had already checked in (Past Perfect), hadn't seen (Past Perfect negative), for two years (duration)."
+});
+
+deck.push({
+  kind:'mc', section:'final',
+  eyebrow:'Which One Sounds Natural? · Final Round',
+  scenario:"Last one!",
+  prompt:"Which sentence is correct and natural?",
+  options:[
+    "I have some wonderful memories from this year, and I wish the break was longer.",
+    "I have any wonderful memory from this year, and I wish the break is longer.",
+  ],
+  correct:0,
+  goodMsg:"Perfect! 'Some' with a positive plural noun, and 'wish + past simple' for a present wish. You nailed it! 🎉",
+  badMsg:"Almost — we use <b>some</b> in positive sentences, and after <b>wish</b> we need a past form: 'I wish the break was longer'."
+});
+
+deck.push({kind:'final'});
+
+/* ================= ENGINE ================= */
+
+let idx = 0;
+let scoreCorrect = 0;
+let scoreTotal = 0;
+const stage = document.getElementById('stage');
+const boardingPass = document.getElementById('boardingPass');
+
+function sectionMeta(id){ return SECTIONS.find(s=>s.id===id); }
+
+function updateProgress(card){
+  if(card.kind==='welcome'){ boardingPass.style.display='none'; return; }
+  boardingPass.style.display='flex';
+  const pct = Math.round((idx/(deck.length-1))*100);
+  document.getElementById('bpFill').style.width = pct+'%';
+  document.getElementById('bpPct').textContent = pct+'%';
+  const sec = sectionMeta(card.section) || {name:'Almost done', icon:'🎉'};
+  document.getElementById('bpSection').textContent = sec.name;
+  document.getElementById('bpPlane').textContent = sec.icon;
+}
+
+function go(delta){
+  idx += delta;
+  if(idx<0) idx=0;
+  if(idx>=deck.length) idx=deck.length-1;
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function render(){
+  const card = deck[idx];
+  updateProgress(card);
+  stage.innerHTML='';
+  const el = buildCard(card);
+  stage.appendChild(el);
+}
+
+function nextBtnRow(container, onNext, opts){
+  opts = opts || {};
+  const row = document.createElement('div');
+  row.className='btn-row';
+  const left = document.createElement('div');
+  if(!opts.hideBack){
+    const back = document.createElement('button');
+    back.className='btn btn-ghost';
+    back.textContent='← Back';
+    back.onclick=()=>go(-1);
+    left.appendChild(back);
+  }
+  row.appendChild(left);
+  const next = document.createElement('button');
+  next.className='btn btn-primary';
+  next.textContent = opts.label || 'Continue →';
+  next.disabled = !!opts.disabled;
+  next.id='nextBtn';
+  next.onclick=onNext;
+  row.appendChild(next);
+  container.appendChild(row);
+  return next;
+}
+
+/* ---- Card builder dispatch ---- */
+function buildCard(card){
+  const wrap = document.createElement('div');
+  if(card.kind==='welcome') return buildWelcome();
+  if(card.kind==='sectionIntro') return buildSectionIntro(card);
+  if(card.kind==='mc') return buildMC(card);
+  if(card.kind==='fill') return buildFill(card);
+  if(card.kind==='match') return buildMatch(card);
+  if(card.kind==='order') return buildOrder(card);
+  if(card.kind==='checklist') return buildChecklist(card);
+  if(card.kind==='writing') return buildWriting(card);
+  if(card.kind==='listening') return buildListening(card);
+  if(card.kind==='reading') return buildReading(card);
+  if(card.kind==='final') return buildFinal();
+  return wrap;
+}
+
+/* ---- Welcome ---- */
+function buildWelcome(){
+  const c = document.createElement('div');
+  c.className='card welcome';
+  c.innerHTML = `
+    <div class="stamp">✈ Final Boarding Call</div>
+    <h1>Your Last English Class<br>Before the Break</h1>
+    <div class="script">Boarding Pass to Break</div>
+    <p class="lead">Get ready for a fun, relaxed review of everything you've learned. No tests, no stress — just good English, real-life situations, and a little celebration at the end. 🎉</p>
+    <div class="chips-row">
+      <span class="pill">🕐 ~25–30 min</span>
+      <span class="pill">🎧 Listening</span>
+      <span class="pill">📖 Reading</span>
+      <span class="pill">✍️ Writing</span>
+      <span class="pill">💭 Wishes & Conditionals</span>
+    </div>
+  `;
+  const row = document.createElement('div');
+  row.className='btn-row';
+  row.style.justifyContent='center';
+  const start = document.createElement('button');
+  start.className='btn btn-primary';
+  start.textContent='Let\'s Begin ✈️';
+  start.onclick=()=>go(1);
+  row.appendChild(start);
+  c.appendChild(row);
+  return c;
+}
+
+/* ---- Section intro ---- */
+function buildSectionIntro(card){
+  const sec = sectionMeta(card.section);
+  const c = document.createElement('div');
+  c.className='card intro-card';
+  c.innerHTML = `
+    <span class="intro-icon">${sec.icon}</span>
+    <h2>${card.title}</h2>
+    <p>${card.text}</p>
+  `;
+  nextBtnRow(c, ()=>go(1), {label:'Start →', hideBack: idx===0});
+  return c;
+}
+
+/* ---- Multiple choice ---- */
+function buildMC(card, onDone){
+  const c = document.createElement('div');
+  c.className='card';
+  c.innerHTML = `
+    <div class="eyebrow">${card.eyebrow}</div>
+    ${card.scenario?`<div class="scenario">${card.scenario}</div>`:''}
+    <p class="prompt">${card.prompt}</p>
+    <div class="options"></div>
+    <div class="feedback" id="fb"></div>
+  `;
+  const opts = c.querySelector('.options');
+  let answered=false;
+  card.options.forEach((label,i)=>{
+    const b = document.createElement('button');
+    b.className='opt';
+    b.textContent = label;
+    b.onclick=()=>{
+      if(answered) return;
+      answered=true;
+      scoreTotal++;
+      const fb = c.querySelector('#fb');
+      [...opts.children].forEach(x=>x.classList.add('locked'));
+      if(i===card.correct){
+        b.classList.add('correct');
+        scoreCorrect++;
+        fb.className='feedback good';
+        fb.innerHTML = `<b>Great job! 🎉</b>${card.goodMsg||'Exactly right!'}`;
+      } else {
+        b.classList.add('wrong');
+        opts.children[card.correct].classList.add('correct');
+        fb.className='feedback bad';
+        fb.innerHTML = `<b>Almost!</b>${card.badMsg||'Not quite — check the correct answer above.'}`;
+      }
+      fb.style.display='block';
+      nextB.disabled=false;
+      if(onDone) onDone();
+    };
+    opts.appendChild(b);
+  });
+  const nextB = nextBtnRow(c, ()=>go(1), {disabled:true});
+  return c;
+}
+
+/* ---- Fill in the blank(s) ---- */
+function buildFill(card){
+  const c = document.createElement('div');
+  c.className='card';
+  const promptHtml = card.prompt.replace(/__b(\d+)__/g, (m,i)=>`<input type="text" class="blank-input" data-i="${i}" autocomplete="off" spellcheck="false">`);
+  c.innerHTML = `
+    <div class="eyebrow">${card.eyebrow}</div>
+    ${card.scenario?`<div class="scenario">${card.scenario}</div>`:''}
+    <div class="fill-row prompt" style="font-weight:500;">${promptHtml}</div>
+    <div class="feedback" id="fb"></div>
+  `;
+  let answered=false;
+  const check = ()=>{
+    if(answered) return;
+    answered=true;
+    scoreTotal++;
+    const inputs = [...c.querySelectorAll('.blank-input')];
+    let allCorrect=true;
+    inputs.forEach((inp,i)=>{
+      const ok = checkAny(inp.value, card.blanks[i].accepted);
+      inp.classList.add(ok?'correct':'wrong');
+      inp.disabled=true;
+      if(!ok){
+        allCorrect=false;
+        const ans = document.createElement('span');
+        ans.style.cssText='font-size:12px;color:#146B44;font-weight:700;margin-left:4px;';
+        ans.textContent = '('+card.blanks[i].accepted[0]+')';
+        inp.insertAdjacentElement('afterend', ans);
+      }
+    });
+    const fb = c.querySelector('#fb');
+    if(allCorrect){
+      scoreCorrect++;
+      fb.className='feedback good';
+      fb.innerHTML = `<b>Perfect! 🎉</b>${card.explain||'Exactly right!'}`;
+    } else {
+      fb.className='feedback bad';
+      fb.innerHTML = `<b>Almost there!</b>${card.explain||'Check the correct answers above.'}`;
+    }
+    fb.style.display='block';
+    nextB.disabled=false;
+    checkB.disabled=true;
+  };
+  const row = document.createElement('div');
+  row.className='btn-row';
+  const left=document.createElement('div');
+  if(idx>0){
+    const back=document.createElement('button');
+    back.className='btn btn-ghost'; back.textContent='← Back'; back.onclick=()=>go(-1);
+    left.appendChild(back);
+  }
+  row.appendChild(left);
+  const checkB=document.createElement('button');
+  checkB.className='btn btn-primary'; checkB.textContent='Check ✓'; checkB.onclick=check;
+  row.appendChild(checkB);
+  c.appendChild(row);
+  const nextB = nextBtnRow(c, ()=>go(1), {disabled:true, hideBack:true});
+  return c;
+}
+
+/* ---- Matching ---- */
+function buildMatch(card){
+  const c = document.createElement('div');
+  c.className='card';
+  c.innerHTML = `
+    <div class="eyebrow">${card.eyebrow}</div>
+    ${card.scenario?`<div class="scenario">${card.scenario}</div>`:''}
+    <div class="match-wrap">
+      <div class="match-col" id="colL"></div>
+      <div class="match-col" id="colR"></div>
+    </div>
+    <div class="feedback" id="fb"></div>
+  `;
+  const lefts = card.pairs.map(p=>p.left);
+  const rights = [...card.pairs.map(p=>p.right)].sort(()=>Math.random()-0.5);
+  const colL = c.querySelector('#colL');
+  const colR = c.querySelector('#colR');
+  let selected=null;
+  let matched=0;
+  lefts.forEach(txt=>{
+    const b=document.createElement('button');
+    b.className='match-item'; b.textContent=txt; b.dataset.val=txt; b.dataset.side='L';
+    b.onclick=()=>onPick(b);
+    colL.appendChild(b);
+  });
+  rights.forEach(txt=>{
+    const b=document.createElement('button');
+    b.className='match-item'; b.textContent=txt; b.dataset.val=txt; b.dataset.side='R';
+    b.onclick=()=>onPick(b);
+    colR.appendChild(b);
+  });
+  function onPick(btn){
+    if(btn.classList.contains('locked')) return;
+    if(!selected){
+      selected=btn; btn.classList.add('selected'); return;
+    }
+    if(selected===btn){ selected.classList.remove('selected'); selected=null; return; }
+    if(selected.dataset.side===btn.dataset.side){
+      selected.classList.remove('selected');
+      selected=btn; btn.classList.add('selected'); return;
+    }
+    const pair = card.pairs.find(p=> (p.left===selected.dataset.val && p.right===btn.dataset.val) || (p.left===btn.dataset.val && p.right===selected.dataset.val));
+    if(pair){
+      selected.classList.remove('selected'); selected.classList.add('locked');
+      btn.classList.add('locked');
+      matched++;
+      selected=null;
+      if(matched===card.pairs.length){
+        scoreTotal++; scoreCorrect++;
+        const fb=c.querySelector('#fb');
+        fb.className='feedback good';
+        fb.innerHTML='<b>All matched! 🎉</b>Great work with those irregular plurals.';
+        fb.style.display='block';
+        nextB.disabled=false;
+      }
+    } else {
+      btn.classList.add('shake'); selected.classList.add('shake');
+      setTimeout(()=>{
+        btn.classList.remove('shake'); selected.classList.remove('shake');
+        selected.classList.remove('selected'); selected=null;
+      },350);
+    }
+  }
+  const nextB = nextBtnRow(c, ()=>go(1), {disabled:true});
+  return c;
+}
+
+/* ---- Sentence ordering ---- */
+function buildOrder(card){
+  const c = document.createElement('div');
+  c.className='card';
+  c.innerHTML = `
+    <div class="eyebrow">${card.eyebrow}</div>
+    ${card.scenario?`<div class="scenario">${card.scenario}</div>`:''}
+    <div class="order-answer" id="ans"></div>
+    <div class="order-bank" id="bank"></div>
+    <div class="feedback" id="fb"></div>
+  `;
+  const ans = c.querySelector('#ans');
+  const bank = c.querySelector('#bank');
+  const shuffled = [...card.words].sort(()=>Math.random()-0.5);
+  let answered=false;
+  shuffled.forEach((w,i)=>{
+    const chip=document.createElement('button');
+    chip.className='chip bank-chip'; chip.textContent=w;
+    chip.onclick=()=>{
+      if(answered) return;
+      chip.remove();
+      const inAns=document.createElement('button');
+      inAns.className='chip'; inAns.textContent=w;
+      inAns.onclick=()=>{
+        if(answered) return;
+        inAns.remove();
+        const back=document.createElement('button');
+        back.className='chip bank-chip'; back.textContent=w;
+        back.onclick=chip.onclick;
+        bank.appendChild(back);
+      };
+      ans.appendChild(inAns);
+    };
+    bank.appendChild(chip);
+  });
+  const row = document.createElement('div');
+  row.className='btn-row';
+  const left=document.createElement('div');
+  if(idx>0){
+    const back=document.createElement('button');
+    back.className='btn btn-ghost'; back.textContent='← Back'; back.onclick=()=>go(-1);
+    left.appendChild(back);
+  }
+  row.appendChild(left);
+  const checkB=document.createElement('button');
+  checkB.className='btn btn-primary'; checkB.textContent='Check ✓';
+  checkB.onclick=()=>{
+    if(answered) return;
+    answered=true; scoreTotal++;
+    const built = [...ans.children].map(x=>x.textContent).join(' ');
+    const fb=c.querySelector('#fb');
+    if(norm(built)===norm(card.correct)){
+      scoreCorrect++;
+      fb.className='feedback good';
+      fb.innerHTML='<b>You got it! 🎉</b>'+(card.explain||'');
+    } else {
+      fb.className='feedback bad';
+      fb.innerHTML=`<b>Almost!</b>The natural order is: <i>"${card.correct}."</i> ${card.explain||''}`;
+    }
+    fb.style.display='block';
+    nextB.disabled=false;
+    checkB.disabled=true;
+  };
+  row.appendChild(checkB);
+  c.appendChild(row);
+  const nextB = nextBtnRow(c, ()=>go(1), {disabled:true, hideBack:true});
+  return c;
+}
+
+/* ---- Checklist (personal, no wrong answers) ---- */
+function buildChecklist(card){
+  const c = document.createElement('div');
+  c.className='card';
+  c.innerHTML = `
+    <div class="eyebrow">${card.eyebrow}</div>
+    ${card.scenario?`<div class="scenario">${card.scenario}</div>`:''}
+    <p class="prompt">${card.prompt}</p>
+    <div class="check-grid" id="grid"></div>
+    <div class="feedback" id="fb"></div>
+  `;
+  const grid = c.querySelector('#grid');
+  let selectedCount=0;
+  card.options.forEach(opt=>{
+    const item=document.createElement('div');
+    item.className='check-item';
+    item.innerHTML = `<span class="check-box"></span><span>${opt}</span>`;
+    item.onclick=()=>{
+      const on=item.classList.toggle('on');
+      item.querySelector('.check-box').textContent = on?'✓':'';
+      selectedCount += on?1:-1;
+    };
+    grid.appendChild(item);
+  });
+  const row = document.createElement('div');
+  row.className='btn-row';
+  const left=document.createElement('div');
+  if(idx>0){
+    const back=document.createElement('button');
+    back.className='btn btn-ghost'; back.textContent='← Back'; back.onclick=()=>go(-1);
+    left.appendChild(back);
+  }
+  row.appendChild(left);
+  const doneB=document.createElement('button');
+  doneB.className='btn btn-primary'; doneB.textContent='Continue →';
+  doneB.onclick=()=>{
+    const fb=c.querySelector('#fb');
+    fb.className='feedback good';
+    fb.innerHTML = '<b>Thanks for sharing! 💛</b>'+card.reflect(selectedCount);
+    fb.style.display='block';
+    doneB.textContent='Next →';
+    doneB.onclick=()=>go(1);
+  };
+  row.appendChild(doneB);
+  c.appendChild(row);
+  return c;
+}
+
+/* ---- Writing ---- */
+function buildWriting(card){
+  const c = document.createElement('div');
+  c.className='card';
+  c.innerHTML = `
+    <div class="eyebrow">${card.eyebrow}</div>
+    <p class="prompt">${card.prompt}</p>
+    <textarea class="write-box" id="wbox" placeholder="${card.placeholder}"></textarea>
+    <div class="word-count" id="wc">0 words</div>
+    <div class="feedback" id="fb"></div>
+  `;
+  const box = c.querySelector('#wbox');
+  const wc = c.querySelector('#wc');
+  box.addEventListener('input', ()=>{
+    const words = box.value.trim().split(/\s+/).filter(Boolean).length;
+    wc.textContent = words + ' word' + (words===1?'':'s');
+  });
+  const row = document.createElement('div');
+  row.className='btn-row';
+  const left=document.createElement('div');
+  const back=document.createElement('button');
+  back.className='btn btn-ghost'; back.textContent='← Back'; back.onclick=()=>go(-1);
+  left.appendChild(back);
+  row.appendChild(left);
+  const submitB=document.createElement('button');
+  submitB.className='btn btn-primary'; submitB.textContent='Submit ✓';
+  submitB.onclick=()=>{
+    const fb=c.querySelector('#fb');
+    fb.className='feedback good';
+    fb.innerHTML = "<b>Beautiful! 🌟</b>Thank you for sharing your plans — it sounds like this is going to be a wonderful break. Your English has really grown this term!";
+    fb.style.display='block';
+    submitB.textContent='Next →';
+    submitB.onclick=()=>go(1);
+  };
+  row.appendChild(submitB);
+  c.appendChild(row);
+  return c;
+}
+
+/* ---- Listening ---- */
+function buildListening(card){
+  const c = document.createElement('div');
+  c.className='card';
+  c.innerHTML = `
+    <div class="eyebrow">${card.eyebrow}</div>
+    <p class="sub">${card.instructions}</p>
+    <div class="player">
+      <button class="play-btn" id="playBtn">▶</button>
+      <div class="meta"><b>${card.audioLabel}</b><span>${card.audioMeta}</span></div>
+      <button class="replay-btn" id="replayBtn" style="display:none;">↻ Replay</button>
+    </div>
+    <div class="fallback-note" id="fbNote">🎧 Audio playback isn't available on this device right now — no worries! Read the transcript below and answer the questions.</div>
+    <div class="transcript" id="transcript"><b>Transcript:</b><br>${card.audioText}</div>
+    <div id="qs"></div>
+  `;
+  const playBtn = c.querySelector('#playBtn');
+  const replayBtn = c.querySelector('#replayBtn');
+  const transcript = c.querySelector('#transcript');
+  const fbNote = c.querySelector('#fbNote');
+  let supported = ('speechSynthesis' in window);
+  let played=false;
+
+  function speak(){
+    try{
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(card.audioText);
+      u.lang='en-US'; u.rate=0.95;
+      u.onend=()=>{ playBtn.textContent='▶'; };
+      u.onerror=()=>{ showFallback(); };
+      window.speechSynthesis.speak(u);
+      playBtn.textContent='❚❚';
+    }catch(e){ showFallback(); }
+  }
+  function showFallback(){
+    supported=false;
+    fbNote.style.display='block';
+    transcript.style.display='block';
+    playBtn.style.display='none';
+    replayBtn.style.display='none';
+  }
+  if(!supported){ showFallback(); }
+  playBtn.onclick=()=>{
+    if(!supported){ return; }
+    played=true;
+    speak();
+    replayBtn.style.display='inline-block';
+  };
+  replayBtn.onclick=()=>speak();
+
+  const qs = c.querySelector('#qs');
+  let answeredCount=0;
+  card.questions.forEach((q,qi)=>{
+    const block=document.createElement('div');
+    block.style.marginTop='18px';
+    block.innerHTML = `<p class="prompt" style="font-size:16px;">${qi+1}. ${q.prompt}</p><div class="options"></div><div class="feedback" id="fb${qi}"></div>`;
+    const opts = block.querySelector('.options');
+    let answered=false;
+    q.options.forEach((label,i)=>{
+      const b=document.createElement('button');
+      b.className='opt'; b.textContent=label;
+      b.onclick=()=>{
+        if(answered) return;
+        answered=true; scoreTotal++;
+        [...opts.children].forEach(x=>x.classList.add('locked'));
+        const fb=block.querySelector('#fb'+qi);
+        if(i===q.correct){
+          b.classList.add('correct'); scoreCorrect++;
+          fb.className='feedback good'; fb.innerHTML='<b>Great job! 🎉</b>'+q.goodMsg;
+        } else {
+          b.classList.add('wrong'); opts.children[q.correct].classList.add('correct');
+          fb.className='feedback bad'; fb.innerHTML='<b>Almost!</b>'+q.badMsg;
+        }
+        fb.style.display='block';
+        answeredCount++;
+        if(answeredCount===card.questions.length) nextB.disabled=false;
+      };
+      opts.appendChild(b);
+    });
+    qs.appendChild(block);
+  });
+  const nextB = nextBtnRow(c, ()=>go(1), {disabled:true});
+  return c;
+}
+
+/* ---- Reading ---- */
+function buildReading(card){
+  const c = document.createElement('div');
+  c.className='card';
+  c.innerHTML = `
+    <div class="eyebrow">${card.eyebrow}</div>
+    <div class="reading-passage"><h3>📖 ${card.passageTitle}</h3>${card.passage}</div>
+    <div id="qs"></div>
+  `;
+  const qs = c.querySelector('#qs');
+  let answeredCount=0;
+  card.questions.forEach((q,qi)=>{
+    const block=document.createElement('div');
+    block.style.marginTop='18px';
+    if(q.type==='mc'){
+      block.innerHTML = `<p class="prompt" style="font-size:16px;">${qi+1}. ${q.prompt}</p><div class="options"></div><div class="feedback" id="fb${qi}"></div>`;
+      const opts = block.querySelector('.options');
+      let answered=false;
+      q.options.forEach((label,i)=>{
+        const b=document.createElement('button');
+        b.className='opt'; b.textContent=label;
+        b.onclick=()=>{
+          if(answered) return;
+          answered=true; scoreTotal++;
+          [...opts.children].forEach(x=>x.classList.add('locked'));
+          const fb=block.querySelector('#fb'+qi);
+          if(i===q.correct){
+            b.classList.add('correct'); scoreCorrect++;
+            fb.className='feedback good'; fb.innerHTML='<b>Great job! 🎉</b>'+q.goodMsg;
+          } else {
+            b.classList.add('wrong'); opts.children[q.correct].classList.add('correct');
+            fb.className='feedback bad'; fb.innerHTML='<b>Almost!</b>'+q.badMsg;
+          }
+          fb.style.display='block';
+          answeredCount++;
+          if(answeredCount===card.questions.length) nextB.disabled=false;
+        };
+        opts.appendChild(b);
+      });
+    } else if(q.type==='fill'){
+      block.innerHTML = `<p class="prompt" style="font-size:16px;">${qi+1}. ${q.prompt}</p>
+        <div class="fill-row"><input type="text" class="blank-input" style="width:220px;" autocomplete="off" spellcheck="false"></div>
+        <div class="feedback" id="fb${qi}"></div>`;
+      const inp = block.querySelector('.blank-input');
+      let answered=false;
+      const checkB=document.createElement('button');
+      checkB.className='btn btn-ghost'; checkB.style.marginBottom='8px'; checkB.textContent='Check ✓';
+      checkB.onclick=()=>{
+        if(answered) return;
+        answered=true; scoreTotal++;
+        const ok = checkAny(inp.value, q.blanks[0].accepted);
+        inp.classList.add(ok?'correct':'wrong'); inp.disabled=true;
+        const fb=block.querySelector('#fb'+qi);
+        if(ok){ scoreCorrect++; fb.className='feedback good'; fb.innerHTML='<b>Exactly! 🎉</b>'+q.explain; }
+        else { fb.className='feedback bad'; fb.innerHTML=`<b>Almost!</b>The answer is "<i>${q.blanks[0].accepted[0]}</i>". ${q.explain}`; }
+        fb.style.display='block';
+        answeredCount++;
+        if(answeredCount===card.questions.length) nextB.disabled=false;
+      };
+      block.appendChild(checkB);
+    }
+    qs.appendChild(block);
+  });
+  const nextB = nextBtnRow(c, ()=>go(1), {disabled:true});
+  return c;
+}
+
+/* ---- Final screen ---- */
+function buildFinal(){
+  const c = document.createElement('div');
+  c.className='card final';
+  const pct = scoreTotal>0 ? Math.round((scoreCorrect/scoreTotal)*100) : 100;
+  let msg = "You've reviewed a huge amount of English today — wishes, conditionals, perfect tenses, and so much more!";
+  if(pct>=85) msg = "Wow — you clearly know this material inside and out. Amazing review!";
+  else if(pct>=60) msg = "Solid review! You clearly remember most of what we've studied together.";
+  c.innerHTML = `
+    <div class="big-icon">🎉</div>
+    <h1>You did it!</h1>
+    <p>You've completed your final English review before the break.</p>
+    <div class="score-badge"><span class="n">${scoreCorrect}/${scoreTotal}</span><span class="l">Reviewed &amp; Practiced</span></div>
+    <p>${msg}</p>
+    <p class="script" style="font-size:1.4rem;color:var(--teal-700);">Enjoy every moment of your break — you've earned it! 🌴✈️</p>
+  `;
+  const row=document.createElement('div');
+  row.className='btn-row'; row.style.justifyContent='center';
+  const restart=document.createElement('button');
+  restart.className='btn btn-primary'; restart.textContent='↻ Restart Review';
+  restart.onclick=()=>{ idx=0; scoreCorrect=0; scoreTotal=0; render(); window.scrollTo({top:0}); };
+  row.appendChild(restart);
+  c.appendChild(row);
+  launchConfetti(c);
+  return c;
+}
+
+function launchConfetti(container){
+  const emojis=['🎉','✈️','🌟','🎈','☀️','🧳'];
+  for(let i=0;i<24;i++){
+    const s=document.createElement('div');
+    s.className='confetti';
+    s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDuration=(2+Math.random()*2)+'s';
+    s.style.animationDelay=(Math.random()*0.8)+'s';
+    container.appendChild(s);
+    setTimeout(()=>s.remove(), 5000);
+  }
+}
+
+render();
+</script>
+</body>
+</html>
